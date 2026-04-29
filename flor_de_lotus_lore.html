@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #0a0501;
+    color: #e8d5b0;
+    font-family: 'EB Garamond', Georgia, serif;
+    font-size: 16px;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  .container {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 3rem 2rem 5rem;
+  }
+
+  .cover {
+    text-align: center;
+    padding: 3rem 0 4rem;
+    border-bottom: 1px solid #5a1a1a;
+    margin-bottom: 3rem;
+    position: relative;
+  }
+
+  .cover::before {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #c0392b, transparent);
+    margin: 0 auto 2rem;
+  }
+
+  .lotus-icon {
+    font-size: 48px;
+    display: block;
+    margin: 0 auto 1.5rem;
+    filter: hue-rotate(0deg);
+  }
+
+  .title {
+    font-family: 'Cinzel', serif;
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: #c0392b;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  .subtitle {
+    font-family: 'Cinzel', serif;
+    font-size: 1rem;
+    color: #8a6a3a;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+  }
+
+  .tagline {
+    font-style: italic;
+    color: #a08060;
+    font-size: 1.1rem;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+
+  .cover::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #c0392b, transparent);
+    margin: 2rem auto 0;
+  }
+
+  .toc {
+    background: #100805;
+    border: 1px solid #3a1010;
+    border-radius: 4px;
+    padding: 2rem;
+    margin-bottom: 3rem;
+  }
+
+  .toc-title {
+    font-family: 'Cinzel', serif;
+    font-size: 0.85rem;
+    color: #8a6a3a;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    margin-bottom: 1.2rem;
+  }
+
+  .toc-list {
+    list-style: none;
+    columns: 2;
+    gap: 1rem;
+  }
+
+  .toc-list li {
+    margin-bottom: 0.4rem;
+  }
+
+  .toc-list a {
+    color: #c0a060;
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: color 0.2s;
+  }
+
+  .toc-list a:hover { color: #c0392b; }
+
+  .toc-num {
+    color: #5a3a2a;
+    margin-right: 0.5rem;
+    font-size: 0.85rem;
+  }
+
+  section {
+    margin-bottom: 3.5rem;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid #3a1010;
+  }
+
+  .section-num {
+    font-family: 'Cinzel', serif;
+    font-size: 0.75rem;
+    color: #c0392b;
+    letter-spacing: 0.2em;
+    background: #200a0a;
+    border: 1px solid #5a1a1a;
+    padding: 0.3rem 0.6rem;
+    border-radius: 2px;
+  }
+
+  h2 {
+    font-family: 'Cinzel', serif;
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: #e8c090;
+    letter-spacing: 0.08em;
+  }
+
+  h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 1.05rem;
+    font-weight: 400;
+    color: #c0392b;
+    letter-spacing: 0.1em;
+    margin: 1.8rem 0 0.8rem;
+    text-transform: uppercase;
+  }
+
+  p {
+    margin-bottom: 1rem;
+    color: #d0b890;
+  }
+
+  .lore-box {
+    background: #100805;
+    border-left: 3px solid #c0392b;
+    padding: 1.2rem 1.5rem;
+    margin: 1.5rem 0;
+    font-style: italic;
+    color: #a08060;
+    border-radius: 0 4px 4px 0;
+  }
+
+  .stage-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+    margin: 1.5rem 0;
+  }
+
+  .stage-card {
+    background: #100805;
+    border: 1px solid #3a1010;
+    border-radius: 4px;
+    padding: 1.2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .stage-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+
+  .stage-1::before { background: #e67e22; }
+  .stage-2::before { background: #c0392b; }
+  .stage-3::before { background: #8e44ad; }
+  .stage-4::before { background: #2c3e50; }
+  .stage-5::before { background: #c0392b; box-shadow: 0 0 8px #c0392b; }
+
+  .stage-name {
+    font-family: 'Cinzel', serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    color: #8a6a3a;
+    text-transform: uppercase;
+    margin-bottom: 0.3rem;
+  }
+
+  .stage-title {
+    font-family: 'Cinzel', serif;
+    font-size: 1.1rem;
+    color: #e8c090;
+    margin-bottom: 0.8rem;
+  }
+
+  .stage-symptoms {
+    list-style: none;
+    font-size: 0.9rem;
+  }
+
+  .stage-symptoms li {
+    color: #a08060;
+    padding: 0.2rem 0;
+    padding-left: 1rem;
+    position: relative;
+  }
+
+  .stage-symptoms li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: #5a3a2a;
+  }
+
+  .stage-secret {
+    border-color: #5a1a1a;
+    background: #0d0305;
+  }
+
+  .stage-secret .stage-name { color: #c0392b; }
+
+  .secret-badge {
+    display: inline-block;
+    background: #200a0a;
+    border: 1px solid #5a1a1a;
+    color: #c0392b;
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    padding: 0.2rem 0.5rem;
+    border-radius: 2px;
+    margin-bottom: 0.8rem;
+    text-transform: uppercase;
+  }
+
+  .faction-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin: 1.5rem 0;
+  }
+
+  .faction-card {
+    background: #100805;
+    border: 1px solid #3a1010;
+    border-radius: 4px;
+    padding: 1.2rem;
+  }
+
+  .faction-name {
+    font-family: 'Cinzel', serif;
+    font-size: 0.95rem;
+    color: #e8c090;
+    margin-bottom: 0.4rem;
+  }
+
+  .faction-tag {
+    font-size: 0.8rem;
+    color: #5a3a2a;
+    font-style: italic;
+    margin-bottom: 0.8rem;
+    display: block;
+  }
+
+  .faction-desc {
+    font-size: 0.9rem;
+    color: #a08060;
+    line-height: 1.6;
+  }
+
+  .faction-tone {
+    display: inline-block;
+    margin-top: 0.8rem;
+    font-size: 0.75rem;
+    padding: 0.15rem 0.5rem;
+    border-radius: 2px;
+  }
+
+  .tone-danger { background: #200a0a; color: #c0392b; border: 1px solid #5a1a1a; }
+  .tone-neutral { background: #151005; color: #8a6a3a; border: 1px solid #3a2a10; }
+  .tone-ally { background: #0a1505; color: #5a8a3a; border: 1px solid #2a3a1a; }
+  .tone-wild { background: #10050f; color: #8a3a8a; border: 1px solid #3a1a3a; }
+
+  .timeline {
+    position: relative;
+    padding-left: 2rem;
+    margin: 1.5rem 0;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0.5rem;
+    top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, #c0392b, #3a1010);
+  }
+
+  .tl-item {
+    position: relative;
+    margin-bottom: 1.5rem;
+  }
+
+  .tl-dot {
+    position: absolute;
+    left: -1.65rem;
+    top: 0.4rem;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: #c0392b;
+  }
+
+  .tl-date {
+    font-family: 'Cinzel', serif;
+    font-size: 0.75rem;
+    color: #c0392b;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 0.3rem;
+  }
+
+  .tl-text {
+    color: #a08060;
+    font-size: 0.95rem;
+  }
+
+  .act-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.8rem;
+    margin: 1.5rem 0;
+  }
+
+  .act-item {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    background: #100805;
+    border: 1px solid #3a1010;
+    border-radius: 4px;
+    padding: 1rem 1.2rem;
+  }
+
+  .act-num {
+    font-family: 'Cinzel', serif;
+    font-size: 1.5rem;
+    color: #3a1010;
+    font-weight: 700;
+    line-height: 1;
+    min-width: 2rem;
+  }
+
+  .act-title {
+    font-family: 'Cinzel', serif;
+    font-size: 0.95rem;
+    color: #e8c090;
+    margin-bottom: 0.3rem;
+  }
+
+  .act-desc {
+    font-size: 0.9rem;
+    color: #a08060;
+    line-height: 1.5;
+  }
+
+  .divider {
+    text-align: center;
+    margin: 3rem 0;
+    color: #3a1010;
+    letter-spacing: 0.5em;
+    font-size: 0.8rem;
+  }
+
+  .warning-box {
+    background: #200a0a;
+    border: 1px solid #5a1a1a;
+    border-radius: 4px;
+    padding: 1.2rem 1.5rem;
+    margin: 1.5rem 0;
+  }
+
+  .warning-label {
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    color: #c0392b;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    margin-bottom: 0.6rem;
+  }
+
+  .warning-text {
+    color: #a08060;
+    font-size: 0.9rem;
+    font-style: italic;
+  }
+
+  @media (max-width: 600px) {
+    .title { font-size: 2rem; }
+    .toc-list { columns: 1; }
+    .stage-grid { grid-template-columns: 1fr; }
+    .faction-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="cover">
+    <span class="lotus-icon">🪷</span>
+    <div class="title">Flor de Lótus</div>
+    <div class="subtitle">Documento de Lore — Uso do Mestre</div>
+    <p class="tagline">"O fungo não destruiu o mundo. Ele o reinventou à sua própria imagem."</p>
+  </div>
+
+  <nav class="toc">
+    <div class="toc-title">Índice</div>
+    <ul class="toc-list">
+      <li><a href="#origem"><span class="toc-num">I.</span> A Origem</a></li>
+      <li><a href="#estagios"><span class="toc-num">II.</span> Os Estágios</a></li>
+      <li><a href="#brasil"><span class="toc-num">III.</span> O Brasil Pós-Lótus</a></li>
+      <li><a href="#cidade"><span class="toc-num">IV.</span> Marisol e o Abrigo</a></li>
+      <li><a href="#faccoes"><span class="toc-num">V.</span> As Facções</a></li>
+      <li><a href="#cientista"><span class="toc-num">VI.</span> O Encapuzado</a></li>
+      <li><a href="#campanha"><span class="toc-num">VII.</span> Arco da Campanha</a></li>
+      <li><a href="#relogio"><span class="toc-num">VIII.</span> A Torre e o Plano</a></li>
+    </ul>
+  </nav>
+
+  <section id="origem">
+    <div class="section-header">
+      <span class="section-num">I</span>
+      <h2>A Origem</h2>
+    </div>
+
+    <div class="lore-box">
+      "Ela foi encontrada às margens do Rio Tapajós, no Pará. Uma flor vermelha que nenhum botânico sabia nomear. Pétalas como sangue seco, caule envolto em névoa branca. Bonita demais para ser inocente."
+    </div>
+
+    <p>Quatro anos antes dos dias atuais, o Dr. Caio Drummond, micologista da USP, encontrou espécimes de uma planta não identificada durante uma expedição de catalogação na floresta amazônica. A planta — batizada provisoriamente de <em>Nelumbo ignotus</em>, a Lótus Vermelha — apresentava um fungo simbiótico nunca antes descrito na literatura científica.</p>
+
+    <p>Drummond coletou amostras e as transportou para seu laboratório em São Paulo. O que ele não sabia era que a contaminação já havia ocorrido ainda na floresta — os esporos do fungo penetraram por uma pequena ferida em seu pulso.</p>
+
+    <h3>O Diagnóstico Errado</h3>
+
+    <p>Nos dias seguintes, Drummond apresentou febre alta, delírios e erupções na pele. Ao procurar um pronto-socorro, foi diagnosticado com uma reação alérgica severa combinada com um quadro viral comum. Recebeu anti-inflamatórios e voltou para casa.</p>
+
+    <p>O fungo passou em branco. Ninguém o viu vir.</p>
+
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-date">Ano –4 — Março</div>
+        <div class="tl-text">Drummond encontra a Lótus Vermelha no Pará e é infectado sem perceber.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-date">Ano –4 — Abril</div>
+        <div class="tl-text">Diagnóstico incorreto. O fungo se espalha entre colegas no laboratório, família, contatos no transporte público.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-date">Ano –4 — Junho</div>
+        <div class="tl-text">São Paulo entra em colapso. As autoridades tentam contenção, mas o fungo já está em Campinas, Rio de Janeiro, Belo Horizonte.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-date">Ano –4 — Agosto</div>
+        <div class="tl-text">Países vizinhos fecham fronteiras terrestres e aéreas. O Brasil é declarado zona de quarentena global. Nenhum avião entra ou sai.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-date">Ano –3 — Início</div>
+        <div class="tl-text">O Brasil para. Cidades grandes são abandonadas ou tomadas. Bolsões de sobreviventes se organizam em locais isolados.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-date">Hoje</div>
+        <div class="tl-text">Quatro anos depois. Os jogadores acordam. O trem ainda está parado. E em algum lugar, um relógio está sendo montado.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider">✦ ✦ ✦</div>
+
+  <section id="estagios">
+    <div class="section-header">
+      <span class="section-num">II</span>
+      <h2>Os Estágios da Infecção</h2>
+    </div>
+
+    <p>A progressão do fungo é dividida em cinco estágios. Os quatro primeiros são conhecidos pelos sobreviventes. O quinto é um segredo que ninguém sequer suspeita existir.</p>
+
+    <div class="stage-grid">
+      <div class="stage-card stage-1">
+        <div class="stage-name">Estágio I</div>
+        <div class="stage-title">Indução</div>
+        <ul class="stage-symptoms">
+          <li>Febre alta</li>
+          <li>Delírios e alucinações leves</li>
+          <li>Coceira intensa</li>
+          <li>Erupções na pele</li>
+          <li>Duração: 2 a 5 dias</li>
+        </ul>
+      </div>
+
+      <div class="stage-card stage-2">
+        <div class="stage-name">Estágio II</div>
+        <div class="stage-title">Diferenciação</div>
+        <ul class="stage-symptoms">
+          <li>Veias saltadas e escurecidas</li>
+          <li>Algo crescendo sob a pele</li>
+          <li>Falência progressiva dos órgãos</li>
+          <li>Consciência fragmentada</li>
+          <li>Ainda parcialmente humano</li>
+        </ul>
+      </div>
+
+      <div class="stage-card stage-3">
+        <div class="stage-name">Estágio III</div>
+        <div class="stage-title">Antese</div>
+        <ul class="stage-symptoms">
+          <li>Individuo clinicamente morto</li>
+          <li>Apêndices e brotos emergem da pele</li>
+          <li>Comportamento agressivo e errático</li>
+          <li>Completamente cego</li>
+          <li>Guiado por som e vibração</li>
+        </ul>
+      </div>
+
+      <div class="stage-card stage-4">
+        <div class="stage-name">Estágio IV</div>
+        <div class="stage-title">Polinização</div>
+        <ul class="stage-symptoms">
+          <li>Corpo tomado pelo fungo</li>
+          <li>Flores e musgo crescem no cadáver</li>
+          <li>Libera esporos continuamente</li>
+          <li>Evita luz e lugares abertos</li>
+          <li>Raro de encontrar — busca florestas e ruínas fechadas</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="stage-card stage-secret" style="margin-top: 1rem;">
+      <div class="secret-badge">Segredo do Mestre — Jamais revele aos jogadores</div>
+      <div class="stage-name">Estágio V</div>
+      <div class="stage-title">Senescência</div>
+      <ul class="stage-symptoms">
+        <li>Requer consciência mantida em todos os estágios anteriores — extremamente raro</li>
+        <li>O indivíduo divide a consciência com o fungo</li>
+        <li>Os objetivos do fungo tornam-se seus objetivos</li>
+        <li>Aparência quase humana — disfarce natural</li>
+        <li>Inteligência aumentada, percepção expandida</li>
+        <li>Sente todos os outros infectados como extensões de si mesmo</li>
+        <li>Apenas uma pessoa chegou aqui: Dr. Caio Drummond</li>
+      </ul>
+    </div>
+
+    <div class="warning-box" style="margin-top: 1.5rem;">
+      <div class="warning-label">Nota de interpretação</div>
+      <div class="warning-text">Drummond em Senescência não é um monstro raivoso. Ele é calmo, pensativo, quase gentil. O fungo não o destruiu — o completou. Ele acredita genuinamente que o que faz é necessário. A tragédia é que, em parte, ele ainda tem razão sobre algumas coisas.</div>
+    </div>
+  </section>
+
+  <div class="divider">✦ ✦ ✦</div>
+
+  <section id="brasil">
+    <div class="section-header">
+      <span class="section-num">III</span>
+      <h2>O Brasil Pós-Lótus</h2>
+    </div>
+
+    <p>O Brasil de quatro anos atrás não existe mais. As grandes cidades — São Paulo, Rio, Manaus — são territórios majoritariamente perdidos. A infraestrutura colapsou em fases: primeiro a internet e os serviços públicos, depois o abastecimento, depois a lei.</p>
+
+    <p>O mundo lá fora sabe que o Brasil está infestado. As fronteiras são mantidas por acordos internacionais e patrulhamento naval. Nenhum avião autorizado pousa ou decola. Nenhum navio comercial atraca. O país foi, efetivamente, abandonado.</p>
+
+    <h3>O que sobrou</h3>
+
+    <p>Bolsões de sobreviventes se organizaram longe dos grandes centros urbanos. Cidades pequenas, comunidades rurais e zonas costeiras isoladas abrigam os que restaram. A comunicação entre esses grupos é fragmentada — rádio de curto alcance, mensageiros, rumores.</p>
+
+    <p>A natureza avança rápido. Quatro anos de abandono humano são suficientes para que plantas cubram estradas, animais retomem espaços urbanos e o fungo — em seus estágios finais — transforme certos locais em algo irreconhecível.</p>
+
+    <div class="lore-box">
+      "Tem gente que diz que é bonito, sabe. As flores brotando das paredes, o musgo cobrindo o concreto. Mas você não acha bonito quando sabe o que tem dentro."
+    </div>
+  </section>
+
+  <div class="divider">✦ ✦ ✦</div>
+
+  <section id="cidade">
+    <div class="section-header">
+      <span class="section-num">IV</span>
+      <h2>Marisol — A Cidade do Abrigo</h2>
+    </div>
+
+    <p><strong style="color:#e8c090;">Marisol</strong> é uma cidade pequena no litoral — o tipo de lugar que, antes do apocalipse, era conhecido por sua feira de artesanato e pelo pôr do sol sobre as pedras. Ninguém imaginaria que ela sobreviveria enquanto capitais inteiras caíam.</p>
+
+    <p>A chegada ao lugar não é direta. Os jogadores partem de uma estação de metrô abandonada, ligarão e pilotarão um trem parado há anos, e cruzarão um longo campo aberto — a vista da janela do trem antes de Marisol aparecer no horizonte, com sua torre de relógio se destacando contra o céu.</p>
+
+    <h3>A torre do relógio</h3>
+
+    <p>É o símbolo da cidade. Alta, de alvenaria antiga, visível de quase qualquer ponto de Marisol. Os moradores a usam como referência de orientação. O que ninguém sabe é que, há semanas, alguém trabalha silenciosamente em seu interior — instalando algo.</p>
+
+    <h3>A praia e os arredores</h3>
+
+    <p>A cidade tem acesso ao mar, o que historicamente dificultou a progressão do fungo pelos campos ao redor. O sal não mata o fungo, mas influencia sua dispersão. Isso deu a Marisol alguns meses extras — tempo suficiente para que um abrigo se formasse e a notícia se espalhasse.</p>
+  </section>
+
+  <div class="divider">✦ ✦ ✦</div>
+
+  <section id="faccoes">
+    <div class="section-header">
+      <span class="section-num">V</span>
+      <h2>As Facções</h2>
+    </div>
+
+    <div class="faction-grid">
+      <div class="faction-card">
+        <div class="faction-name">O Abrigo</div>
+        <span class="faction-tag">Cientistas e pesquisadores</span>
+        <div class="faction-desc">Prometem cura. Fazem testes. Usam crianças como sujeitos de experimento sem consentimento pleno dos responsáveis. Acreditam que o fim justifica os meios. Não são monstros — são pessoas desesperadas fazendo coisas horríveis por razões compreensíveis.</div>
+        <span class="faction-tone tone-danger">Moralmente ambíguo</span>
+      </div>
+
+      <div class="faction-card">
+        <div class="faction-name">A Base Militar</div>
+        <span class="faction-tag">Remanescentes do exército</span>
+        <div class="faction-desc">Mantêm ordem e perímetro. Têm armas, suprimentos e protocolo. Mas o protocolo deles inclui atirar em qualquer um que pareça nos Estágios II ou além. Não são necessariamente vilões — são soldados operando no escuro há quatro anos.</div>
+        <span class="faction-tone tone-neutral">Aliados condicionais</span>
+      </div>
+
+      <div class="faction-card">
+        <div class="faction-name">Os Adolescentes</div>
+        <span class="faction-tag">A Escola Velha</span>
+        <div class="faction-desc">Um grupo de jovens que ocupa uma escola abandonada. Querem "farmar aura" — acumular feitos e reputação. Imaturos, impulsivos, mas genuinamente corajosos. Alguns deles são muito mais capazes do que aparentam. Podem ser aliados ou um fardo dependendo das escolhas dos jogadores.</div>
+        <span class="faction-tone tone-wild">Imprevisíveis</span>
+      </div>
+
+      <div class="faction-card">
+        <div class="faction-name">O Bar Secreto</div>
+        <span class="faction-tag">Informantes e contatos</span>
+        <div class="faction-desc">Existe nos fundos de um estabelecimento aparentemente abandonado. Frequentado por coletores de informação, ex-servidores públicos, pessoas que sabem coisas. O barman sabe de tudo e não fala de graça — mas tem um código de honra.</div>
+        <span class="faction-tone tone-ally">Potencialmente aliados</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider">✦ ✦ ✦</div>
+
+  <section id="cientista">
+    <div class="section-header">
+      <span class="section-num">VI</span>
+      <h2>Dr. Caio Drummond — O Encapuzado</h2>
+    </div>
+
+    <div class="warning-box">
+      <div class="warning-label">Informação restrita ao Mestre</div>
+      <div class="warning-text">Os jogadores não sabem que ele existe como força consciente. Não sabem que o Estágio V existe. Durante a maior parte da campanha, ele é apenas "um estranho encapuzado carregando equipamentos de ciências". Só no clímax — ou se os jogadores investigarem fundo — a verdade emerge.</div>
+    </div>
+
+    <h3>Quem ele era</h3>
+
+    <p>Caio Drummond tinha 52 anos quando encontrou a Lótus Vermelha. Era um homem cauteloso, metódico, dedicado à ciência com a devoção de quem nunca teve muito mais para amar. Não era vilão. Era só um cientista curioso que tocou em algo que não devia.</p>
+
+    <h3>O que ele se tornou</h3>
+
+    <p>A Senescência não apagou Drummond — ela o fundiu com o fungo. Ele ainda tem memórias, afetos, uma voz interna que soa como a dele. Mas seus objetivos agora são os do fungo: proliferação, expansão, permanência. Ele não vê isso como maldade. Vê como evolução.</p>
+
+    <p>Em seu ponto de vista, os humanos estavam destruindo o planeta de qualquer forma. O fungo é a próxima etapa. A Lótus Vermelha não é uma praga — é uma transformação. Ele está ajudando.</p>
+
+    <h3>Comportamento em jogo</h3>
+
+    <p>Drummond aparece esporadicamente. Carrega malas com equipamentos. Faz perguntas educadas. Nunca agride primeiro. Se os jogadores tentarem ajudá-lo, ele agradece com sinceridade. Se tentarem detê-lo, ele desaparece com facilidade inquietante. Ele sabe onde todos os infectados estão. Ele nunca está em perigo real.</p>
+
+    <div class="lore-box">
+      "Ele olhou pra mim e sorriu. Não o sorriso de louco, sabe? O sorriso de alguém que sabe de uma piada que você ainda não entendeu."
+    </div>
+  </section>
+
+  <div class="divider">✦ ✦ ✦</div>
+
+  <section id="campanha">
+    <div class="section-header">
+      <span class="section-num">VII</span>
+      <h2>Arco da Campanha</h2>
+    </div>
+
+    <div class="act-grid">
+      <div class="act-item">
+        <div class="act-num">01</div>
+        <div>
+          <div class="act-title">O Trem Parado</div>
+          <div class="act-desc">Os jogadores se encontram em uma estação de metrô abandonada. Precisam se apresentar, estabelecer confiança entre si e resolver o problema do trem — que está parado há anos e precisa ser religado. Primeiro encontro com infectados nos estágios iniciais.</div>
+        </div>
+      </div>
+
+      <div class="act-item">
+        <div class="act-num">02</div>
+        <div>
+          <div class="act-title">Atravessando o Campo</div>
+          <div class="act-desc">A viagem de trem pelo campo aberto. Vista panorâmica do Brasil pós-apocalipse. Uma calmaria falsa. Possível encontro com infectados no Estágio III tentando subir no trem. Marisol aparece no horizonte — e a torre do relógio chama atenção.</div>
+        </div>
+      </div>
+
+      <div class="act-item">
+        <div class="act-num">03</div>
+        <div>
+          <div class="act-title">Chegada em Marisol</div>
+          <div class="act-desc">Primeiros contatos com a cidade. Os militares são os primeiros a abordá-los. As regras do lugar são passadas. Há tensão. Algo não parece certo, mas não é possível identificar o quê ainda.</div>
+        </div>
+      </div>
+
+      <div class="act-item">
+        <div class="act-num">04</div>
+        <div>
+          <div class="act-title">O Abrigo e a Escola</div>
+          <div class="act-desc">Descoberta do Abrigo e suas práticas questionáveis. Encontro com os adolescentes da escola. Missões de suprimento. Primeiros rumores sobre o encapuzado. O bar secreto oferece informações por preços variados.</div>
+        </div>
+      </div>
+
+      <div class="act-item">
+        <div class="act-num">05</div>
+        <div>
+          <div class="act-title">As Hordas e o Encapuzado</div>
+          <div class="act-desc">Ataques crescentes de infectados nos arredores. Os jogadores percebem que parece coordenado. O encapuzado é visto mais vezes, sempre perto da torre. Investigação do mistério. A verdade começa a emergir.</div>
+        </div>
+      </div>
+
+      <div class="act-item">
+        <div class="act-num">06</div>
+        <div>
+          <div class="act-title">O Relógio e a Escolha</div>
+          <div class="act-desc">Dia 5. Meio-dia se aproxima. Os jogadores precisam chegar à torre, impedir o mecanismo e decidir o que fazer com Drummond — que não vai ceder sem uma conversa que pode mudar a perspectiva de todos sobre o fungo.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider">✦ ✦ ✦</div>
+
+  <section id="relogio">
+    <div class="section-header">
+      <span class="section-num">VIII</span>
+      <h2>A Torre e o Plano Final</h2>
+    </div>
+
+    <div class="lore-box">
+      "O relógio vai bater doze. Vai bater doze e aí o céu vai fazer o resto."
+    </div>
+
+    <p>Dentro da torre do relógio de Marisol, Drummond trabalha há semanas em um mecanismo de sua própria construção: um dispersor de esporos modificados, calibrado para interagir com a camada de nuvens baixas sobre a costa.</p>
+
+    <p>Quando o relógio bater meio-dia no quinto dia, o mecanismo ativará. Os esporos modificados — mais leves, mais resistentes, potencializados por anos de pesquisa que Drummond conduziu sozinho — serão lançados para a atmosfera. As nuvens os carregarão. A chuva os espalhará.</p>
+
+    <p>Não apenas por Marisol. Por toda a costa. Por cidades que ainda resistem. Pelo Brasil inteiro, em questão de dias.</p>
+
+    <h3>O que os jogadores podem fazer</h3>
+
+    <p>Chegar à torre antes do meio-dia. Destruir o mecanismo. Confrontar Drummond. A batalha final não precisa ser física — pode ser uma conversa, uma negociação, uma revelação. Drummond não mente sobre o que é. Ele acredita no que faz.</p>
+
+    <p>E se os jogadores o convencerem — ou se ele os convencer — o fim da campanha pode ser mais cinza do que preto e branco.</p>
+
+    <div class="warning-box">
+      <div class="warning-label">Gancho de esperança</div>
+      <div class="warning-text">Entre os experimentos do Abrigo há dados que, nas mãos certas, podem ser o começo de um antifúngico real. Se os jogadores conseguirem esses dados e impedirem a chuva de esporos, eles saem com algo além de simples sobrevivência. Saem com uma chance.</div>
+    </div>
+  </section>
+
+  <div class="divider">✦ ✦ ✦</div>
+
+  <div style="text-align: center; padding: 2rem 0; color: #3a1010; font-family: 'Cinzel', serif; font-size: 0.8rem; letter-spacing: 0.3em;">
+    FLOR DE LÓTUS · DOCUMENTO DO MESTRE · USO EXCLUSIVO
+  </div>
+
+</div>
+</body>
+</html>
